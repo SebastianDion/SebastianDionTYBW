@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #070708;
+  --color-bg-deep: #050506;
+  --color-surface: #0d0d10;
+  --color-surface-up: #141418;
+
+  --color-ink: #eceae2;
+  --color-ink-muted: #a19f99;
+  --color-ink-subtle: #82807a;
+  --color-line: rgba(236, 234, 226, 0.11);
+
+  --color-crimson: #c81e2b;
+  --color-crimson-bright: #e02837;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    line-height: 1.6;
+    font-size: 15.5px;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(200, 30, 43, 0.11) 0%, transparent 42%),
+      radial-gradient(circle at 12% 72%, rgba(236, 234, 226, 0.04) 0%, transparent 45%),
+      var(--color-bg);
+  }
+}

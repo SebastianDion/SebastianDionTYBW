@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 32" fill="none">
+  <!-- True Shikai Short Zangetsu (accurate cleaver profile + arched handle cutout + sweeping belly) -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M6 12.5C6 7.8 10.5 5 17 5H34V7.5H106C98 18.5 84 26 62 26H35.5L32 22.5H13.5C8.8 22.5 6 19 6 12.5ZM13.2 9.5C11.4 9.5 10.4 10.8 10.4 13.5C10.4 16.4 11.4 17.8 13.2 17.8H26.5C28.2 17.8 29.2 16.4 29.2 13.5C29.2 10.8 28.2 9.5 26.5 9.5H13.2Z"
+    fill="#ECEAE2"
+  />
+  <!-- Crisp spine edge highlight -->
+  <path d="M34 7.5H106L104.2 9.3H34V7.5Z" fill="#FFFFFF" fill-opacity="0.35" />
+</svg>

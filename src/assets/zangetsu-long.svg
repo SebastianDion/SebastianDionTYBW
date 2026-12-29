@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 28" fill="none">
+  <!-- True Shikai Long Zangetsu (horizontal orientation) -->
+  <!-- Slotted tang/handle + guard + long blade with fuller slot and angled tip -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M4 12.2H24L27.5 8.5H31.5L34.5 10.5H122L108.5 21.5H34.5L31.5 23.5H27.5L24 19.8H4V12.2ZM7.5 14.4V17.6H22.5V14.4H7.5ZM42 13.6V17.2H88L92.5 13.6H42Z"
+    fill="#ECEAE2"
+  />
+  <!-- Subtle spine edge highlight -->
+  <path d="M34.5 10.5H122L119.5 12H34.5V10.5Z" fill="#FFFFFF" fill-opacity="0.35" />
+</svg>
