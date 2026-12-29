@@ -1,4 +1,5 @@
 import { Topbar } from "./components/Topbar"
+import { Container } from "./components/Container"
 import heroBg from './assets/hero.jpg'
 import { Hero } from "./components/Hero"
 
@@ -24,6 +25,16 @@ function App() {
         <Topbar />
         <Hero />
       </div>
+      <Container>
+        <div
+          aria-hidden="true"
+          className="relative z-10 -mt-px h-[1.5px] w-full"
+          style={{
+            background:
+              'linear-gradient(90deg, var(--color-ink) 0%, var(--color-ink) 28%, var(--color-crimson) 28.2%, var(--color-crimson) 64%, transparent 100%)',
+          }}
+        />
+      </Container>
 
     </main>
   )
