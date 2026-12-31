@@ -98,14 +98,32 @@ export function Hero() {
                         I'm a software engineer who LOVES the challenge of building applications and working across frontend, backend, and databases. I like understanding how code works (and breaks), solving problems as efficiently as possible, and asking "why?" for the 100th time just to understand a single function (⸝⸝๑﹏๑⸝⸝)
                     </p>
                 </div>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <a href="#projects" className="bg-crimson inline-flex items-center gap-3 rounded-[10px] px-2 py-[3px] text-[14.5px] font-bold tracking-[-0.01em] transition duration-150 hover:-translate-y-px">
-                        <img src={zangetsu1} alt="" className="-scale-x-100 h-5 w-auto shrink-0 brightness-0" /><span className="text-bg font-display font-black text-[12px] p-3">See Project's</span>
+                <div className="mt-5 flex flex-wrap items-center gap-4">
+                    <a
+                        href="#projects"
+                        className="group btn-blade bg-crimson inline-flex items-center gap-3 rounded-[10px] px-2 py-[3px] text-[14.5px] font-bold tracking-[-0.01em] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-6px_rgba(200,30,43,0.55)] active:translate-y-0 active:scale-[0.98]"
+                    >
+                        <img
+                            src={zangetsu1}
+                            alt=""
+                            className="-scale-x-100 h-5 w-auto shrink-0 brightness-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-0.5 group-hover:rotate-3"
+                        />
+                        <span className="text-bg font-display font-black text-[12px] p-3">See Projects</span>
                     </a>
-                    <a href="https://github.com/SebastianDion" target="_blank" rel="noopener noreferrer" className="bg-ink inline-flex items-center gap-3 rounded-[10px] px-2 py-[3px] text-[14.5px] font-bold tracking-[-0.01em] transition duration-150 hover:-translate-y-px">
-                        <img src={zangetsu2} alt="" className="h-5 w-auto shrink-0 brightness-0" /><span className="text-bg font-display font-black text-[12px] p-3">GitHub -- Seb's</span>
+                    <a
+                        href="https://github.com/SebastianDion"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group btn-blade btn-blade--ink bg-ink inline-flex items-center gap-3 rounded-[10px] px-2 py-[3px] text-[14.5px] font-bold tracking-[-0.01em] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
+                    >
+                        <img
+                            src={zangetsu2}
+                            alt=""
+                            className="h-5 w-auto shrink-0 brightness-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-rotate-3"
+                        />
+                        <span className="text-bg font-display font-black text-[12px] p-3">GitHub -- Seb&apos;s</span>
                     </a>
-                    <a href="/Dion-CV.pdf" download className="text-ink text-sm pl-10">
+                    <a href="/Dion-CV.pdf" download className="link-wipe text-ink text-sm px-1">
                         Download CV
                     </a>
                 </div>
