@@ -1,13 +1,92 @@
+import { useEffect, useRef, type MouseEvent } from "react";
 import { Container } from "./Container";
 import zangetsu1 from '../assets/zangetsu-long.svg';
 import zangetsu2 from '../assets/zangetsu-short.svg';
 
+const character_name = "Sebastian Dion".split("");
+
 export function Hero() {
+    const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+    const rafRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+        };
+    }, []);
+
+    const resetLetters = () => {
+        for (const el of letterRefs.current) {
+            if (!el) continue;
+            el.dataset.active = "false";
+            el.style.transform = "";
+            el.style.setProperty("--glow", "0");
+            el.style.color = "";
+        }
+    };
+
+    const handleMouseMove = (e: MouseEvent<HTMLParagraphElement>) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const { clientX, clientY } = e;
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+
+        rafRef.current = requestAnimationFrame(() => {
+            const radius = 95;
+            for (const el of letterRefs.current) {
+                if (!el) continue;
+                const rect = el.getBoundingClientRect();
+                const dx = clientX - (rect.left + rect.width / 2);
+                const dy = clientY - (rect.top + rect.height / 2);
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < radius) {
+                    const strength = 1 - dist / radius;
+                    el.dataset.active = "true";
+                    el.style.transform = `translate3d(${(dx * 0.22 * strength).toFixed(1)}px, ${(dy * 0.22 * strength).toFixed(1)}px, 0) scale(${(1 + strength * 0.12).toFixed(3)})`;
+                    el.style.setProperty("--glow", strength.toFixed(2));
+                    el.style.color = strength > 0.35 ? "var(--color-ink)" : "";
+                } else {
+                    el.dataset.active = "false";
+                    el.style.transform = "";
+                    el.style.setProperty("--glow", "0");
+                    el.style.color = "";
+                }
+            }
+        });
+    };
+
+    const handleMouseLeave = () => {
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+        resetLetters();
+    };
+
     return (
         <section id="about" className="relative z-10 flex min-h-[520px] items-center py-16 md:py-28">
             <Container >
                 <div className="max-w-[640px] [text-shadow:0_2px_24px_rgba(7,7,8,0.9)] ">
-                    <p className="self-start font-mono text-[clamp(32px,5vw,30px)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-subtle pb-5">Sebastian Dion</p>
+                    <p
+                        aria-label="Sebastian Dion"
+                        onMouseMove={handleMouseMove}
+                        onMouseLeave={handleMouseLeave}
+                        className="w-fit self-start font-mono text-[clamp(32px,5vw,30px)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-subtle pb-5"
+                    >{
+                        character_name.map((char, i) => (
+                            <span
+                            key={i}
+                            ref={(el) => { letterRefs.current[i] = el; }}
+                            aria-hidden="true"
+                            className="letter-magnet align-bottom"
+                            >
+                                <span
+                                    className="animate-blade-rise"
+                                    style={{animationDelay: `${i * 28}ms`}}
+                                >
+                                    {char === " " ? "\u00A0": char}
+                                </span>
+                            </span>
+                        ))
+                    }</p>
                     <h1 className="self-start font-display text-[clamp(32px,5vw,54px)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
                         Frontend &amp;<span className="text-crimson"> Backend</span>
                         <br />
@@ -16,7 +95,7 @@ export function Hero() {
                 </div>
                 <div className="max-w-[640px] [text-shadow:0_2px_24px_rgba(7,7,8,0.9)] ">
                     <p className="text-base text-justify pt-2 font-bold font-sans text-ink-muted">
-                        I'm a software engineer who LOVES the challenge of building applications and working across frontend, backend, and databases. I like understanding how code works (and breaks), solving problems as efficiently as possible, and asking "why?" for the 100th time just to understand a single function.
+                        I'm a software engineer who LOVES the challenge of building applications and working across frontend, backend, and databases. I like understanding how code works (and breaks), solving problems as efficiently as possible, and asking "why?" for the 100th time just to understand a single function (⸝⸝๑﹏๑⸝⸝)
                     </p>
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-3">
